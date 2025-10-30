@@ -7,7 +7,7 @@
 typedef struct TCPClient TCPClient;
 
 typedef int (*tcp_connect_cb)(TCPClient* tcp_client);
-typedef int (*tcp_send_cb)(TCPClient* tcp_client, void* buffer, int length);
+typedef int (*tcp_send_cb)(TCPClient* tcp_client, const void* buffer, int length);
 typedef int (*tcp_receive_cb)(TCPClient* tcp_client, void* buffer, int length);
 typedef void (*tcp_close_cb)(TCPClient* tcp_client);
 
@@ -34,7 +34,7 @@ int TCPClient_Connect(TCPClient* tcp_client);
 
 int TCPClient_Read(TCPClient* tcp_client, void* buffer, int length);
 
-int TCPClient_Write(TCPClient* tcp_client, void* buffer, int length);
+int TCPClient_Write(TCPClient* tcp_client, const void* buffer, int length);
 
 void TCPClient_Dispose(TCPClient** tcp_clientPtr);
 
