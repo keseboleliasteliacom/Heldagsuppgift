@@ -27,6 +27,8 @@ void smw_destroy_task(smw_task* _Task);
 
 void smw_work(uint64_t monTime);
 
+int smw_getTaskCount();
+
 void smw_dispose();
 
 

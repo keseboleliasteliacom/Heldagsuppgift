@@ -3,12 +3,26 @@
 
 
 #define _POSIX_C_SOURCE 200809L
-typedef struct
+
+typedef struct TCPClient TCPClient;
+
+typedef int (*tcp_connect_cb)(TCPClient* tcp_client);
+typedef int (*tcp_send_cb)(TCPClient* tcp_client, void* buffer, int length);
+typedef int (*tcp_receive_cb)(TCPClient* tcp_client, void* buffer, int length);
+typedef void (*tcp_close_cb)(TCPClient* tcp_client);
+
+
+struct TCPClient
 {
     int client_sock;
     const char* hostname;
-    int port;   
-}TCPClient;
+    int port;
+    
+    tcp_connect_cb connect;
+    tcp_send_cb send;
+    tcp_receive_cb receive;
+    tcp_close_cb close;
+};
 
 
 
